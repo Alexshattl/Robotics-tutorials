@@ -1,0 +1,523 @@
+
+## **_Robotics Tutorials Alexander Shatalov_** 
+
+**_University Master's Degree in Automation and Robotics Higher Polytechnic School, University of Alicante_** 
+
+**_October 2026_** 
+
+###### Tutorial 1 
+
+Now that you know how a robot is modelled using its URDF, try to create the URDF (using Xacro) of an ABB IRB 120 robot, like the ones in the Master's robotics laboratory. The basic data needed to create it are provided below. Add the inertial tag to each link, using the link masses listed below (in kg) and assuming that each link is modelled as a box or cylinder, whichever you consider to be closer to the real model. UACloud provides the meshes needed to create an improved version of the first URDF, using basic geometric shapes (file irb120.zip). Don't forget to add colour. 
+
+<mark><?xml version="1.0" encoding="utf-8"?> <robot name="abb_irb120"> <link name="base_link"> <inertial> <mass value="6.215"/> <origin xyz="-0.00043 0.0001 0.1241" rpy="0 0 0"/> <inertia ixx="0.0247" ixy="-0.0001" ixz="0.0006" iyy="0.0491" iyz="-0.0001" izz="0.0472"/> </inertial> <visual> <origin xyz="0 0 0" rpy="0 0 0"/> <geometry> <cylinder radius="0.09" length="0.29"/> </geometry> <material name="abb_orange"> <color rgba="0.737 0.345 0.161 1.0"/> </material> </visual> </link> <link name="link_1"> <inertial> <mass value="3.067"/> <origin xyz="9.7E-05 -0.00012 0.2384" rpy="0 0 0"/> <inertia ixx="0.0142" ixy="-0.0001" ixz="0.0" iyy="0.0143" iyz="-0.0002" izz="0.0147"/> </inertial> <visual> <origin xyz="0 0 0" rpy="0 0 0"/> <geometry> <cylinder radius="0.07" length="0.1"/> </geometry> <material name="abb_orange"/> <color rgba="0.737 0.345 0.161 1.0"/> </material> </visual> </link> <link name="link_2"> <inertial> <mass value="3.909"/> <origin xyz="0.00078 -0.00212 0.141" rpy="0 0 0"/> <inertia ixx="0.0603" ixy="0.0002" ixz="0.001" iyy="0.054" iyz="0.0041" izz="0.0194"/> </inertial> <visual> <origin xyz="0 0 0.135" rpy="0 0 0"/></mark> 
+
+<mark><geometry> <box size="0.08 0.08 0.27"/> </geometry> <material name="abb_orange"/> <color rgba="0.737 0.345 0.161 1.0"/> </material> </visual> </link> <link name="link_3"> <inertial> <mass value="2.944"/> <origin xyz="0.02271 0.00141 0.2231" rpy="0 0 0"/> <inertia ixx="0.0148" ixy="0.0005" ixz="0.0022" iyy="0.0143" iyz="-0.0002" izz="0.0126"/> </inertial> <visual> <origin xyz="0 0 0.035" rpy="0 0 0"/> <geometry> <box size="0.07 0.07 0.07"/> </geometry> <material name="abb_orange"/> <color rgba="0.737 0.345 0.161 1.0"/> </material> </visual> </link> <link name="link_4"> <inertial> <mass value="1.328"/> <origin xyz="0.2247 0.00015 0.00041" rpy="0 0 0"/> <inertia ixx="0.0028" ixy="0.0" ixz="0.0" iyy="0.01" iyz="0.0" izz="0.0109"/> </inertial> <visual> <origin xyz="0.07 0 0" rpy="0 1.5708 0"/> <geometry> <cylinder radius="0.05" length="0.14"/> </geometry> <material name="abb_orange"/> <color rgba="0.737 0.345 0.161 1.0"/> </material> </visual> </link> <link name="link_5"> <inertial> <mass value="0.546"/> <origin xyz="-0.00109 3.7E-05 0.00047" rpy="0 0 0"/> <inertia ixx="0.0004" ixy="0.0" ixz="0.0" iyy="0.0005" iyz="0.0" izz="0.0004"/> </inertial> <visual> <origin xyz="0 0 0" rpy="0 0 0"/> <geometry> <box size="0.04 0.05 0.05"/></mark> 
+
+<mark></geometry> <material name="abb_orange"/> <color rgba="0.737 0.345 0.161 1.0"/> </material> </visual> </link> <link name="link_6"> <inertial> <mass value="0.137"/> <origin xyz="-0.00753 -0.00025 2.2E-05" rpy="0 0 0"/> <inertia ixx="0.0" ixy="0.0" ixz="0.0" iyy="0.0" iyz="0.0" izz="0.0"/> </inertial> <visual> <origin xyz="0 0 0" rpy="0 1.5708 0"/> <geometry> <cylinder radius="0.03" length="0.01"/> </geometry> <material name="black"> <color rgba="0.1 0.1 0.1 1.0"/> </material> </visual> </link></mark> 
+
+<mark><link name="tool0" /></mark> 
+
+<mark><joint name="base_link-base" type="fxed"</mark> i <mark>> <origin xyz="0 0 0" rpy="0 0 0"/> <parent link="base"/> <child link="base_link"/> </joint> <joint name="joint_1" type="revolute"> <origin xyz="0 0 0" rpy="0 0 0"/> <parent link="base_link"/> <child link="link_1"/> <axis xyz="0 0 1"/> <limit lower="-2.87979" upper="2.87979" ef</mark> f <mark>ort="100" velocity="4.36332"/> </joint> <joint name="joint_2" type="revolute"> <origin xyz="0 0 0.29" rpy="0 0 0"/> <parent link="link_1"/> <child link="link_2"/> <axis xyz="0 1 0"/> <limit lower="-1.91986" upper="1.91986" ef</mark> f <mark>ort="100" velocity="4.36332"/> </joint> <joint name="joint_3" type="revolute"> <origin xyz="0 0 0.27" rpy="0 0 0"/> <parent link="link_2"/> <child link="link_3"/> <axis xyz="0 1 0"/></mark> 
+
+<mark><limit lower="-1.91986" upper="1.22173" ef</mark> f <mark>ort="100" velocity="4.36332"/> </joint></mark> 
+
+<mark><joint name="joint_4" type="revolute"></mark> 
+
+<mark><origin xyz="0 0 0.07" rpy="0 0 0"/></mark> 
+
+- <mark><parent link="link_3"/></mark> 
+
+- <mark><child link="link_4"/></mark> 
+
+<mark><axis xyz="1 0 0"/></mark> 
+
+- <mark><limit lower="-2.79253" upper="2.79253" ef</mark> f <mark>ort="100" velocity="5.58505"/></mark> 
+
+- <mark></joint></mark> 
+
+<mark><joint name="joint_5" type="revolute"></mark> 
+
+<mark><origin xyz="0.302 0 0" rpy="0 0 0"/></mark> 
+
+<mark><parent link="link_4"/></mark> 
+
+- <mark><child link="link_5"/></mark> 
+
+<mark><axis xyz="0 1 0"/></mark> 
+
+<mark><limit lower="-2.0944" upper="2.0944" ef</mark> f <mark>ort="100" velocity="5.58505"/> </joint></mark> 
+
+<mark><joint name="joint_6" type="revolute"></mark> 
+
+<mark><origin xyz="0.072 0 0" rpy="0 0 0"/></mark> 
+
+- <mark><parent link="link_5"/></mark> 
+
+<mark><child link="link_6"/></mark> 
+
+<mark><axis xyz="1 0 0"/></mark> 
+
+<mark><limit lower="-6.98132" upper="6.98132" ef</mark> f <mark>ort="100" velocity="7.33038"/></mark> 
+
+- <mark></joint></mark> 
+
+<mark><joint name="joint_6-tool0" type="fxed"</mark> i <mark>></mark> 
+
+- <mark><origin xyz="0 0 0" rpy="0 0 0"/></mark> 
+
+- <mark><parent link="link_6"/></mark> 
+
+<mark><child tool="tool0"/></mark> 
+
+<mark></joint> </robot></mark> 
+
+Tutorial 2 
+
+Exercise 1 
+
+### Ejercicio 1 
+
+##### PRACTICA 
+
+Para afianzar conocimientos se le pide al alumno que cree en /home la siguiente estructura de carpetas 
+
+/home /practicas 
+
+/practica1 pid.txt (listado con los procesos activos) /practica2 nombre.txt (archivo con el nombre completo del alumno) /practica3 (Realiza una copia de pid.txt y nombre.txt) /practica4 
+
+/minibot 
+
+<mark>alexs@Alexander:~/mi_workspace$ pwd /home/alexs/mi_workspace</mark> alexs@Alexander:~/mi_workspace$ mkdir -p ~/practicas/practica1 ~/practicas/practica2 ~/practicas/practica3 ~/practicas/practica4/minibot <mark>alexs@Alexander:~/mi_workspace$ ps -e > ~/practicas/practica1/pid.txt alexs@Alexander:~/mi_workspace$ echo "alexs" > ~/practicas/practica2/nombre.txt alexs@Alexander:~/mi_workspace$ cp ~/practicas/practica1/pid.txt ~/practicas/practica3/ alexs@Alexander:~/mi_workspace$ cp ~/practicas/practica2/nombre.txt ~/practicas/practica3/ alexs@Alexander:~/mi_workspace$ tree ~/practicas Command 'tree' not found, but can be installed with: sudo apt install tree alexs@Alexander:~/mi_workspace$ sudo apt install tree [sudo] password for alexs: Reading package lists... Done Building dependency tree... Done Reading state information... Done The following NEW packages will be installed: tree 0 upgraded, 1 newly installed, 0 to remove and 64 not upgraded. Need to get 47.4 kB of archives. After this operation, 111 kB of additional disk space will be used.</mark> Get:1 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 tree amd64 2.1.12ubuntu3.24.04.2 [47.4 kB] <mark>Fetched 47.4 kB in 22s (2,188 B/s) Selecting previously unselected package tree. (Reading database ... 153888 fles and directories currently installed.)</mark> i <mark>Preparing to unpack .../tree_2.1.1-2ubuntu3.24.04.2_amd64.deb ... Unpacking tree (2.1.1-2ubuntu3.24.04.2) ... Setting up tree (2.1.1-2ubuntu3.24.04.2) ... Processing triggers for man-db (2.12.0-4build2) ... alexs@Alexander:~/mi_workspace$ tree ~/practicas /home/alexs/practicas ├── practica1 │ └── pid.txt ├── practica2 │ └── nombre.txt ├── practica3 │ ├── nombre.txt │ └── pid.txt └── practica4 └── minibot 6 directories, 4 fles</mark> i 
+
+Exercise 2 
+
+### Ejercicio 2 
+
+El segundo programa que vamos a realizar nos servirá para afianzar los conocimientos adquiridos. En este caso el alumno tiene que desarrollar un programa en Python que se llamará minibot.py. Este simulará un pequeño robot móvil que se encuentra en un punto de una habitación de paredes paralelas dos a dos, saluda diciendo que es Minibot y que si queremos escanear la habitación. En caso de que contestemos que sí, nos pedirá cuatro medidas del láser. Una vez hemos introducido las cuatro medidas mostrará como resultado cuál es el largo y ancho de la habitación, la superficie total y la posición del robot en coordenadas X, Y. En caso de que le contestemos que no, Minibot se despide y termina el programa. Se ha de entregar el código fuente debidamente comentado junto con la estructura de carpetas creadas en el ejercicio 1, en un archivo comprimido. 
+
+
+
+<!-- Start of picture text -->
+X<br>1ª MEDIDA<br>Mini<br>bot<br><!-- End of picture text -->
+
+```
+def simular_minibot():
+```
+
+```
+    # Saludo inicial del robot en consola
+```
+
+```
+    print("¡Hola! Soy Minibot.")
+```
+
+```
+    # Interacción con el usuario para iniciar el escaneo
+```
+
+```
+    respuesta = input("¿Deseas escanear la habitación con mi sensor láser? (sí/no):
+").strip().lower()
+```
+
+- `# Comprobación de la respuesta afirmativa` 
+
+```
+    if respuesta in ["sí", "si", "s"]:
+```
+
+```
+        print("\nPrueba de sensores láser iniciada.")
+```
+
+```
+        print("Introduce las lecturas en metros siguiendo el orden de los ejes:")
+```
+
+```
+        try:
+```
+
+```
+            # Distancia positiva en el eje Y (Hacia el Norte)
+```
+
+```
+            medida_y_positiva = float(input("1. Distancia a lo largo del eje Y
+(Adelante): "))
+```
+
+```
+            # Distancia opuesta en el mismo eje Y (Hacia el Sur)
+```
+
+```
+            medida_y_negativa = float(input("2. Distancia opuesta en el eje Y (Atrás):
+```
+
+```
+"))
+```
+
+```
+            # Distancia en el eje X (Hacia la Derecha / Este)
+```
+
+```
+            medida_x_positiva = float(input("3. Distancia a lo largo del eje X
+(Derecha): "))
+```
+
+```
+            # Distancia opuesta en el eje X (Hacia la Izquierda / Oeste)
+```
+
+```
+            medida_x_negativa = float(input("4. Distancia opuesta en el eje X
+(Izquierda): "))
+```
+
+```
+            # El largo total (Eje Y)
+```
+
+```
+            largo = medida_y_positiva + medida_y_negativa
+```
+
+```
+            # El ancho total (Eje X)
+```
+
+```
+            ancho = medida_x_positiva + medida_x_negativa
+```
+
+```
+            # La superficie total
+            superficie = largo * ancho
+```
+
+```
+            # Determinación de las coordenadas de posición (X, Y) del robot.
+            # Tomando la esquina inferior izquierda (Suroeste) de la habitación como
+origen (0,0):
+```
+
+```
+            # La coordenada X equivale a la distancia que separa al robot de la pared
+izquierda.
+```
+
+```
+            # La coordenada Y equivale a la distancia que separa al robot de la pared
+trasera.
+```
+
+```
+            posicion_x = medida_x_negativa
+            posicion_y = medida_y_negativa
+```
+
+```
+            # Resultados
+```
+
+`print("\n==========================================") print(" RESULTADOS DEL ESCANEO DE LA HABITACIÓN:") print("==========================================") print(f"` 🔹 `Ancho total de la habitación (Eje X): {ancho:.2f} metros") print(f"` 🔹 `Largo total de la habitación (Eje Y): {largo:.2f} metros") print(f"` 🔹 `Superficie total calculada          : {superficie:.2f} m²")` 
+
+`print(f"` 🔹 `Posición del robot en la sala       : Coordenadas X={posicion_x:.2f}, Y={posicion_y:.2f}")` 
+
+```
+            print("==========================================")
+```
+
+```
+        except ValueError:
+```
+
+```
+            # Captura de errores en caso de introducir caracteres no numéricos
+            print("\n Error: Entrada no válida. Por favor, introduce solo números
+decimales.")
+```
+
+```
+    else:
+```
+
+```
+        # Mensaje de despedida en caso de contestar "no" o cualquier otra opción
+        print("\n Minibot se despide. ")
+```
+
+```
+# Main Python execution block
+if __name__ == "__main__":
+    simular_minibot()
+```
+
+#### EJERCICIO3 
+
+Para verificar que has entendido todos los pasos para crear paquetes, nodos y ejecutarlos, accede a la siguiente dirección y realiza el tutorial de “Simple Publisher and Subscriber” https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-PyPublisher-And-Subscriber.html 
+
+Modifica los nodos Publisher y Suscriber de forma que el nodo Publisher pueda enviar tu propio DNI en Morse. Para ello, usa el formato de envío de punto o línea para cada dígito/carácter, separado por un “;”. El nodo Suscriber tendrá que decodificar la cadena que el nodo Publisher escriba en el topic para mostrar por pantalla el DNI correctamente. Ha de entregarse la carpeta del paquete completa con todo lo necesario para poder ejecutarse. Ejemplo: 
+
+->“52641978H” 
+
+```
+import rclpy
+```
+
+```
+from rclpy.node import Node
+from std_msgs.msg import String
+class MorseSubscriber(Node):
+    def __init__(self):
+        super().__init__('morse_subscriber')
+        self.subscription = self.create_subscription(
+            String,
+            'morse_topic',
+            self.listener_callback,
+            10)
+        # Diccionario inverso para decodificar Morse a caracteres
+        self.morse_dict = {
+            '-----': '0', '.----': '1', '..---': '2', '...--': '3', '....-': '4',
+            '.....': '5', '-....': '6', '--...': '7', '---..': '8', '----.': '9',
+            '.-': 'A', '-...': 'B', '-.-.': 'C', '-..': 'D', '.': 'E', '..-.': 'F',
+            '--.': 'G', '....': 'H', '..': 'I', '.---': 'J', '-.-': 'K', '.-..': 'L',
+            '--': 'M', '-.': 'N', '---': 'O', '.--.': 'P', '--.-': 'Q', '.-.': 'R',
+            '...': 'S', '-': 'T', '..-': 'U', '...-': 'V', '.--': 'W', '-..-': 'X',
+            '-.--': 'Y', '--..': 'Z'
+        }
+    def listener_callback(self, msg):
+        morse_string = msg.data
+        morse_chars = morse_string.split(';')
+```
+
+```
+        decoded_chars = []
+```
+
+```
+        for char in morse_chars:
+```
+
+```
+            if char in self.morse_dict:
+                decoded_chars.append(self.morse_dict[char])
+            else:
+                decoded_chars.append('?')
+```
+
+```
+        decoded_dni = "".join(decoded_chars)
+```
+
+```
+        self.get_logger().info(f'Received Morse: "{morse_string}" -> Decoded DNI:
+"{decoded_dni}"')
+```
+
+```
+def main(args=None):
+    rclpy.init(args=args)
+    morse_subscriber = MorseSubscriber()
+    rclpy.spin(morse_subscriber)
+    morse_subscriber.destroy_node()
+    rclpy.shutdown()
+```
+
+```
+if __name__ == '__main__':
+    main()
+```
+
+###### Tutorial 3 
+
+Developer Command Promp Ubuntu-24.04 ale-zz-o s--zze --zze- rd---zz-o z-zze- t - o xtrt lesim [sudo] password for alexs: Reading package lists... Done Building dependency tree... Done Reading state information... Done E: Unable to locate package rosjazzy-tf2-tools aletx-zze- s--zze- so-t-zze- ---zze- -zze-  -e os $xtur tlesim Reading package lists... Done Building dependency tree... Done Reading state information... Done ros-jazzy-rviz2 is already the newest version (14.1.24-1noble.20268915.204213). ros-jazzy-turtle-tf2-py is already the newest version (0.5.0-1noble.20260920.234710). ros-jazzy-tf2-ros is already the newest version (0.36.23-1noble.20260915.173839). ros-jazzy-tf2-ros set to nanually installed. ros-jazzy-tf2-tools is already the newest version (0.36.23-1noble.20260915.174418). ros-jazzy-tf2-tools set to manually installed. ros-jazzy-turtlesim is already the newest version (1.8.4-1noble.20260912.162948). ros-jazzy-turtlesim set to manually installed. θ upgraded, 0 newly installed, 8 to remove and 109 not upgraded. alexs@Alexander:~$ $ ros2 launch turtle_tf2_py turtle_tf2_demo.launch.py $: command not found alexs@Alexander:~$ ros2 launch turtle_tf2_py turtle_tf2_demo.launch.py [INFO][launch]: All log files can be found below /home/alexs/.ros/log/2026-10-25-11-04-09-960992-Alexander-34100 [INFO] [launch]: Default logging verbosity is set to_INFO [INFO] [turtlesim_node-1]: process started with pid [34111] [INFO] [turtle_tf2_broadcaster-2]: process started with pid[34112] [INFO] [turtle_tf2_broadcaster-3]: process started with pid [34113] [INFO][turtle_tf2_listener-4]: process started with pid [34114] [turtlesim_node-1][INF0][1792922650.354910368] [sim]: Starting turtlesim with node name /sin [turtlesim_node-1][INFO] [1792922650.366790244][.]=t '[st.]= [5.]=x t [tt] t uds5 :[s] [turtlesim_node-1][INFO] [1792922651.775283879][sim]: Spawning turtle [turtle2] at x=[4.000000], y=[2.000000], theta=[0.000000] [turtle_tf2_listener-4] [INF0] [1792922652.779403852] [listener]: Successfully spawned turtle2 
+
+alexs@Alexander:~$ ros2 run turtlesim turtle_teleop_key Reading from keyboard 
+
+Use arrow keys to move the turtle. Use glb|v|cldlelrlt keys to rotate to absolute orientations. 'f' to cancel a rotation. 'q'to quit. 
+
+###### alexs@Alexander:~$ ros2 run tf2_tools view_frames 
+
+[INFO] [1792923426.254651536] [view_frames]: Listening to tf data for 5.0 seconds... [INFO] [1792923431.265264379] [view_frames]: Generating graph... [INFO] [1792923431.267809926] [view_frames]: Result:tf2_msgs.srv.FrameGraph_Response(frame_yaml="turtle2: \n parent: 'wo rld'\n broadcaster: 'default_authority'\n rate: 62.707\n most_recent_transform: 1792923431.264174\n oldest_transform: 1792923426.256752\n buffer_length: 5.007\nturtle1: \n parent:'world'\n broadcaster: 'default_authority'\n rate: 62. 707\n most_recent_transform: 1792923431.264175\n oldest_transform: 1792923426.256749\n buffer_length: 5.007\n") [INF0] [1792923431.269052871] [view_frames]: Exporting graph in frames_2026-10-25_11.17.11.pdf file.. 
+
+alexs@Alexander:~$ cd %YOUR_CATKIN_WORKSPACE_HOME%/src 
+
+-bash: cd: %YOUR_CATKIN_WORKSPACE_HOME%/src: No such file or directory alexs@Alexander:~$ ros2 run tf2_ros tf2_echo turtle2 turtle1 [INF0] [1792926270.599967064] [tf2_echo]: Waiting for transform turtle2 -> turtle1: Invalid frame ID "turtle2" pa ssed to canTransform argument target_frame - frame does not exist At time 1792926271.581729422 Translation: [0.000, 0.000,0.000] Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.578, 0.816] Rotation: in RPY (radian) [0.000, -0.000, 1.232] Rotation: in RPY (degree) [0.000, -0.000, 70.562] Matrix: 0.333 -0.943 0.000 0.000 0.943 0.333 0.000 0.000 0.000 0.000<sup>1.000</sup> 0.000 0.000 0.000 0.0001.000 At time 1792926272.573497233 Translation: [0.000, 0.000, 0.000] Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.578, 0.816] Rotation: in RPY (radian) [0.000, -0.000, 1.232] Rotation: in RPY (degree) [0.000, -0.000, 70.562] Matrix: 0.333 -0.943 0.000 0.000 0.9430.333 0.000 0.000 0.0000.000 1.000 0.000 0.000 0.000 0.0001.000 At time 1792926273.565567790 Translation: [0.000, 0.000, 0.000] Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.578, 0.816] Rotation: in RPY (radian) [0.000, -0.000, 1.232] Rotation: in RPY (degree) [0.000, -0.000, 70.562] Matrix: 0.333 -0.943 0.000 0.000 0.943 0.333 0.000 0.000 0.000 0.000 1.000 0.000 0.000 0.000 0.000 1.000 
+
+```
+#include <memory>
+```
+
+```
+#include "geometry_msgs/msg/transform_stamped.hpp"
+```
+
+```
+#include "rclcpp/rclcpp.hpp"
+#include "tf2/LinearMath/Quaternion.h"
+#include "tf2_ros/static_transform_broadcaster.h"
+class StaticFramePublisher : public rclcpp::Node
+{
+```
+
+```
+public:
+```
+
+```
+explicit StaticFramePublisher(char* transformation[])
+      : Node("static_turtle_tf2_broadcaster")
+```
+
+```
+{
+```
+
+```
+tf_static_broadcaster_ =
+```
+
+```
+            std::make_shared<tf2_ros::StaticTransformBroadcaster>(this);
+      // Publish static transforms once at startup
+      this->make_transforms(transformation);
+}
+```
+
+```
+private:
+```
+
+```
+void make_transforms(char* transformation[])
+{
+```
+
+```
+geometry_msgs::msg::TransformStamped t;
+t.header.stamp = this->get_clock()->now();
+t.header.frame_id = "world";
+t.child_frame_id = transformation[1];
+t.transform.translation.x = atof(transformation[2]);
+t.transform.translation.y = atof(transformation[3]);
+t.transform.translation.z = atof(transformation[4]);
+tf2::Quaternion q;
+q.setRPY(
+      atof(transformation[5]),
+      atof(transformation[6]),
+      atof(transformation[7]));
+t.transform.rotation.x = q.x();
+t.transform.rotation.y = q.y();
+t.transform.rotation.z = q.z();
+t.transform.rotation.w = q.w();
+tf_static_broadcaster_->sendTransform(t);
+```
+
+```
+}
+```
+
+```
+std::shared_ptr<tf2_ros::StaticTransformBroadcaster> tf_static_broadcaster_;
+```
+
+```
+};
+```
+
+```
+int main(int argc, char* argv[])
+```
+
+```
+{
+```
+
+```
+auto logger = rclcpp::get_logger("logger");
+// Obtain parameters from command line arguments
+if (argc != 8) {
+      RCLCPP_INFO(
+            logger, "Invalid number of parameters\nusage: "
+            "$ ros2 run learning_tf2_cpp static_turtle_tf2_broadcaster "
+            "child_frame_name x y z roll pitch yaw");
+```
+
+```
+return 1;
+```
+
+```
+}
+```
+
+```
+// As the parent frame of the transform is `world`, it is
+// necessary to check that the frame name passed is different
+if (strcmp(argv[1], "world") == 0) {
+      RCLCPP_INFO(logger, "Your static turtle name cannot be 'world'");
+      return 1;
+```
+
+```
+}
+```
+
+```
+// Pass parameters and initialize node
+rclcpp::init(argc, argv);
+rclcpp::spin(std::make_shared<StaticFramePublisher>(argv));
+rclcpp::shutdown();
+```
+
+```
+return 0;
+```
+
+```
+}
+```
+
+Tutorial 4 
+
+¿Qué par articular sufre el robot ABB IRB 120 debido a la gravedad en la posición de Home? Utiliza la librería Pinocchio para obtener esta información a partir del URDF del robot. Resume las funciones disponibles en Pinocchio para obtener la dinámica directa e inversa, así como las matrices de la dinámica que devuelve el algoritmo de Lagrange en una posición determinada. 
+
+El par articular que sufre ABB IRB 120 debido a la gravedad en su posición de Home (cuando todas las coordenadas articulares son cero) afecta a los ejes 2 y 3. Utilizando, el algoritmo de gravedad de la librería Pinocchio, el vector de pares generados por la gravedad será: τ g =[0, τ 2, τ 3, 0, τ 5, 0]<sup>T</sup> . Los valores aproximados de estos pares nos genera el siguiente vector: 
+
+τ g =[0, -32,8 N*m, -8,5 N*m, 0, 0, 0]<sup>T</sup> 
+
+According to inverse dynamics, to obtain the required positions, velocities, and accelerations, we implement the recursive Newton–Euler algorithm: 
+
+```
+tau = pin.rnea(model, data, q, v, a)
+```
+
+According to forward dynamics, to calculate the resulting joint accelerations “a” from the configuration (q, v) and the applied torques τ, we use the articulated-body algorithm: 
+
+```
+a = pin.aba(model, data, q, v, tau)
+```
+
+To obtain the inertia matrix M(q), implement the Composite Rigid Body Algorithm, which calculates the robot's joint mass/inertia matrix. It returns a symmetric positive-definite matrix. 
+
+```
+M = pin.crba(model, data, q)
+```
+
+To obtain the Coriolis matrix or vector, calculate the Coriolis matrix C(q, qG) using the following command: 
+
+```
+C = pin.computeCoriolisMatrix(model, data, q, v)
+```
+
+The gravity vector is obtained by isolating and calculating only the joint torques required to counteract gravity at position q (equivalent to evaluating pin.rnea with (v=0) and (a=0)): 
+
+```
+g = pin.computeGeneralizedGravity(model, data, q)
+```
+
